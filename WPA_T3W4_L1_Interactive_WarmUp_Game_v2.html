@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Term 3 Week 4 – Lesson 1 Interactive Warm-Up: Source Detective</title>
+</head>
+<body style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #FAF5EE; color: #222222; margin: 0; padding: 20px;">
+  <div style="max-width: 780px; margin: 0 auto; background-color: #FFFFFF; border: 2px solid #5E1924; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 22px rgba(94, 25, 36, 0.12);">
+    <!-- Header Banner -->
+    <div style="background-color: #5E1924; color: #FFFFFF; padding: 20px 26px; border-bottom: 4px solid #B68B4C; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <div>
+        <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: #F5E6CC; font-weight: bold;">Grade 6 ELA • Term 3, Week 4, Lesson 1</div>
+        <h1 style="margin: 4px 0 0 0; font-size: 22px;">🕵️ Source Detective: Research Warm-Up</h1>
+      </div>
+      <div style="background-color: #B68B4C; color: #FFFFFF; padding: 8px 18px; border-radius: 20px; font-weight: bold; font-size: 15px;">
+        Score: <span id="scoreDisplay">0</span> / 8
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div style="background-color: #EADBC8; height: 8px; width: 100%;">
+      <div id="progressBar" style="background-color: #5E1924; height: 8px; width: 0%; transition: width 0.35s ease;"></div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="gameContainer" style="padding: 26px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <span id="qCounter" style="font-weight: bold; color: #5E1924; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Case 1 of 8</span>
+        <span id="qCategory" style="background-color: #FAF5EE; border: 1px solid #B68B4C; color: #5E1924; padding: 4px 12px; border-radius: 14px; font-size: 13px; font-weight: bold;">Source Credibility</span>
+      </div>
+
+      <!-- Visual Illustration + Clue Card -->
+      <div style="background-color: #FAF5EE; border: 1.5px solid #D8C7B4; border-left: 6px solid #B68B4C; border-radius: 10px; padding: 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+        <div id="visualIllustration" style="flex: 0 0 130px; height: 110px; background-color: #FFFFFF; border: 1.5px solid #E2D3C1; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+          <!-- SVG injected here -->
+        </div>
+        <div style="flex: 1 1 360px;">
+          <div id="visualCaption" style="font-size: 12px; font-weight: bold; text-transform: uppercase; color: #8A6228; margin-bottom: 6px; letter-spacing: 0.5px;">Evidence File</div>
+          <div id="clueBox" style="font-size: 16px; line-height: 1.5; color: #222222; font-weight: 500;">
+            Loading case...
+          </div>
+        </div>
+      </div>
+
+      <!-- Equal-Length Options -->
+      <div id="optionsContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px;"></div>
+
+      <!-- Feedback Box -->
+      <div id="feedbackBox" style="display: none; padding: 14px 18px; border-radius: 8px; font-size: 15px; line-height: 1.5; margin-bottom: 18px;"></div>
+
+      <!-- Next Button -->
+      <div style="text-align: right;">
+        <button id="nextBtn" onclick="nextQuestion()" style="display: none; background-color: #5E1924; color: #FFFFFF; border: none; padding: 12px 26px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer;">Next Case →</button>
+      </div>
+    </div>
+
+    <!-- Final Screen -->
+    <div id="resultScreen" style="display: none; padding: 34px 26px; text-align: center;">
+      <div style="font-size: 48px; margin-bottom: 10px;">🏆</div>
+      <h2 style="color: #5E1924; margin: 0 0 10px 0; font-size: 24px;">Case Closed, Source Detective!</h2>
+      <p id="finalSummary" style="font-size: 16px; line-height: 1.6; max-width: 540px; margin: 0 auto 20px auto;"></p>
+      <div style="background-color: #FAF5EE; border: 1.5px solid #B68B4C; padding: 16px 20px; border-radius: 10px; max-width: 520px; margin: 0 auto 24px auto; text-align: left; font-size: 14px; line-height: 1.65;">
+        <strong style="color: #5E1924;">🎯 Lesson 1 Readiness Check:</strong>
+        <ul style="margin: 6px 0 0 0; padding-left: 20px;">
+          <li>Trust <strong>.gov / .edu / named experts</strong> over ads or anonymous posts.</li>
+          <li>Paraphrase facts in <strong>fresh words</strong> and credit the original source.</li>
+          <li>Support every claim with <strong>verified evidence</strong>, not hype.</li>
+        </ul>
+      </div>
+      <button onclick="restartGame()" style="background-color: #B68B4C; color: #FFFFFF; border: none; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer;">Play Again ↻</button>
+    </div>
+  </div>
+
+  <script>
+    const visuals = {
+      credibility: `<svg width="110" height="90" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="12" width="66" height="62" rx="6" fill="#FAF5EE" stroke="#5E1924" stroke-width="2.5"/>
+        <rect x="14" y="12" width="66" height="14" rx="4" fill="#5E1924"/>
+        <circle cx="22" cy="19" r="2.2" fill="#B68B4C"/><circle cx="29" cy="19" r="2.2" fill="#F5E6CC"/>
+        <text x="38" y="22" font-size="8" fill="#FFFFFF" font-family="Arial" font-weight="bold">study.edu</text>
+        <line x1="22" y1="36" x2="62" y2="36" stroke="#5E1924" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="22" y1="45" x2="54" y2="45" stroke="#8A6228" stroke-width="2" stroke-linecap="round"/>
+        <line x1="22" y1="54" x2="48" y2="54" stroke="#8A6228" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="78" cy="60" r="18" fill="#E6F4EA" stroke="#2E7D32" stroke-width="2.5"/>
+        <path d="M70 60 L76 66 L87 53" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      evidence: `<svg width="110" height="90" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="18" width="78" height="52" rx="8" fill="#FAF5EE" stroke="#5E1924" stroke-width="2.5"/>
+        <rect x="26" y="46" width="12" height="16" rx="2" fill="#B68B4C"/>
+        <rect x="44" y="36" width="12" height="26" rx="2" fill="#5E1924"/>
+        <rect x="62" y="26" width="12" height="36" rx="2" fill="#2E7D32"/>
+        <path d="M28 40 L48 30 L68 22" fill="none" stroke="#B68B4C" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="84" cy="24" r="10" fill="#B68B4C"/>
+        <text x="84" y="28" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="bold">%</text>
+      </svg>`,
+      paraphrase: `<svg width="110" height="90" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="18" width="38" height="48" rx="5" fill="#FAF5EE" stroke="#5E1924" stroke-width="2"/>
+        <line x1="16" y1="30" x2="42" y2="30" stroke="#5E1924" stroke-width="2"/>
+        <line x1="16" y1="39" x2="38" y2="39" stroke="#5E1924" stroke-width="2"/>
+        <line x1="16" y1="48" x2="40" y2="48" stroke="#5E1924" stroke-width="2"/>
+        <path d="M51 42 L61 42 M57 37 L62 42 L57 47" fill="none" stroke="#B68B4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="64" y="18" width="38" height="48" rx="5" fill="#E6F4EA" stroke="#2E7D32" stroke-width="2"/>
+        <path d="M72 34 Q83 28 94 34" fill="none" stroke="#2E7D32" stroke-width="2"/>
+        <path d="M72 44 Q83 38 94 44" fill="none" stroke="#2E7D32" stroke-width="2"/>
+        <circle cx="83" cy="56" r="5" fill="#B68B4C"/>
+      </svg>`,
+      teensFuture: `<svg width="110" height="90" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="55" cy="36" r="18" fill="#FFF8E1" stroke="#B68B4C" stroke-width="2.5"/>
+        <path d="M48 54 L62 54 L60 62 L50 62 Z" fill="#5E1924"/>
+        <line x1="55" y1="10" x2="55" y2="15" stroke="#B68B4C" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="30" y1="22" x2="35" y2="25" stroke="#B68B4C" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="80" y1="22" x2="75" y2="25" stroke="#B68B4C" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="26" y="66" width="58" height="12" rx="4" fill="#5E1924"/>
+        <text x="55" y="75" font-size="8" fill="#FFFFFF" text-anchor="middle" font-weight="bold">INNOVATE</text>
+      </svg>`,
+      blackHole: `<svg width="110" height="90" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="55" cy="45" r="28" fill="none" stroke="#B68B4C" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="55" cy="45" r="18" fill="#5E1924"/>
+        <rect x="47" y="33" width="16" height="24" rx="3" fill="#FFFFFF" stroke="#B68B4C" stroke-width="1.5"/>
+        <circle cx="55" cy="53" r="1.5" fill="#5E1924"/>
+        <circle cx="24" cy="24" r="7" fill="#C62828"/>
+        <text x="24" y="27" font-size="9" fill="#FFFFFF" text-anchor="middle" font-weight="bold">1</text>
+        <circle cx="86" cy="64" r="7" fill="#C62828"/>
+        <text x="86" y="67" font-size="9" fill="#FFFFFF" text-anchor="middle" font-weight="bold">!</text>
+      </svg>`,
+      inquiry: `<svg width="110" height="90" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="48" cy="42" r="22" fill="#FAF5EE" stroke="#5E1924" stroke-width="3"/>
+        <line x1="64" y1="58" x2="84" y2="76" stroke="#5E1924" stroke-width="5" stroke-linecap="round"/>
+        <text x="48" y="49" font-size="22" fill="#B68B4C" text-anchor="middle" font-weight="bold">?</text>
+      </svg>`,
+      bias: `<svg width="110" height="90" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="55,14 92,74 18,74" fill="#FDECEA" stroke="#C62828" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="55" y1="34" x2="55" y2="54" stroke="#C62828" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="55" cy="64" r="2.8" fill="#C62828"/>
+      </svg>`,
+      citation: `<svg width="110" height="90" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="70" height="58" rx="7" fill="#FAF5EE" stroke="#5E1924" stroke-width="2.5"/>
+        <circle cx="38" cy="36" r="8" fill="#B68B4C"/>
+        <path d="M27 54 Q38 45 49 54" fill="#5E1924"/>
+        <line x1="55" y1="32" x2="80" y2="32" stroke="#5E1924" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="55" y1="41" x2="76" y2="41" stroke="#8A6228" stroke-width="2" stroke-linecap="round"/>
+        <line x1="55" y1="50" x2="80" y2="50" stroke="#8A6228" stroke-width="2" stroke-linecap="round"/>
+        <rect x="28" y="60" width="54" height="8" rx="2" fill="#5E1924"/>
+      </svg>`
+    };
+
+    const questions = [
+      {
+        category: "Source Credibility",
+        caption: "Check the Website Domain",
+        visual: visuals.credibility,
+        clue: "You are researching how phone screens affect teen sleep. Which source is the most trustworthy?",
+        options: [
+          "A) A 2025 sleep study on a university medical site (.edu)",
+          "B) An anonymous social media post with zero proof",
+          "C) An online shop selling blue-light sleeping glasses"
+        ],
+        answer: 0,
+        explanation: "Correct! A university (.edu) study with recent data and named experts is objective and reliable."
+      },
+      {
+        category: "Claim vs. Evidence",
+        caption: "Spot the Proof",
+        visual: visuals.evidence,
+        clue: "Read: 'Tablets boost math scores because instant quiz feedback fixes mistakes fast.' Which part is the evidence?",
+        options: [
+          "A) Tablets boost math scores in every school",
+          "B) Instant quiz feedback fixes mistakes fast",
+          "C) All sixth graders love using classroom tablets"
+        ],
+        answer: 1,
+        explanation: "Spot on! 'Instant quiz feedback fixes mistakes fast' explains how and why the claim works."
+      },
+      {
+        category: "Paraphrasing",
+        caption: "Rewrite Without Copying",
+        visual: visuals.paraphrase,
+        clue: "Original (Dr. Lin, 2025): 'Students who silence alerts finish homework 25% faster.' Which paraphrase is best?",
+        options: [
+          "A) Students who silence alerts finish homework 25% faster.",
+          "B) Dr. Lin (2025) found muting alerts speeds up study time.",
+          "C) Homework takes way too long when your phone buzzes."
+        ],
+        answer: 1,
+        explanation: "Great job! Option B uses fresh words, keeps the meaning accurate, and credits Dr. Lin."
+      },
+      {
+        category: "Anchor Text: Benefits",
+        caption: "Teens & Technology Share a Future",
+        visual: visuals.teensFuture,
+        clue: "In 'Teens and Technology Share a Future,' how does Stefan Etienne show that technology helps young people?",
+        options: [
+          "A) Teens use coding and apps to solve real problems",
+          "B) Teens spend all weekend playing video games alone",
+          "C) Teens stop talking to their families at dinner"
+        ],
+        answer: 0,
+        explanation: "Yes! Etienne highlights how young innovators use digital tools creatively to improve communities."
+      },
+      {
+        category: "Anchor Text: Drawbacks",
+        caption: "The Black Hole of Technology",
+        visual: visuals.blackHole,
+        clue: "In 'The Black Hole of Technology,' what major problem does author Leena Khan warn readers about?",
+        options: [
+          "A) School laptops are much too heavy to carry home",
+          "B) Constant alerts pull our focus from real-life moments",
+          "C) Search engines never show accurate information"
+        ],
+        answer: 1,
+        explanation: "Correct! Khan compares screens to a 'black hole' that absorbs attention away from people around us."
+      },
+      {
+        category: "Refocusing Inquiry",
+        caption: "Narrow Your Question",
+        visual: visuals.inquiry,
+        clue: "'Is technology good?' is too broad for a 2-minute talk. Which refocused research question is strongest?",
+        options: [
+          "A) When was the very first smartphone invented?",
+          "B) Do learning apps help Grade 6 students more than harm?",
+          "C) What is your favorite mobile game to play?"
+        ],
+        answer: 1,
+        explanation: "Exactly! A strong argument question is specific, debatable, and weighs benefits against drawbacks."
+      },
+      {
+        category: "Spotting Bias",
+        caption: "Red Flag Alert",
+        visual: visuals.bias,
+        clue: "A blog named 'PhonesAreEvil.net' uses all-caps rants and zero facts. Why should you reject this source?",
+        options: [
+          "A) It shows extreme bias and lacks real evidence",
+          "B) Websites are never allowed in school projects",
+          "C) The website title is way too short to read"
+        ],
+        answer: 0,
+        explanation: "Nice catch! Emotional rants without verifiable data are clear warning signs of an unreliable source."
+      },
+      {
+        category: "Source Attribution",
+        caption: "Credit Your Source",
+        visual: visuals.citation,
+        clue: "Why must speakers name the author, article, or website when sharing research statistics in a presentation?",
+        options: [
+          "A) To fill empty space at the bottom of slides",
+          "B) To avoid plagiarism and build audience trust",
+          "C) To prove they copied every single sentence"
+        ],
+        answer: 1,
+        explanation: "100% right! Naming your source prevents plagiarism and proves your facts come from real experts."
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+      answered = false;
+      const q = questions[currentQ];
+      document.getElementById("qCounter").textContent = `Case ${currentQ + 1} of ${questions.length}`;
+      document.getElementById("qCategory").textContent = q.category;
+      document.getElementById("visualCaption").textContent = q.caption;
+      document.getElementById("visualIllustration").innerHTML = q.visual;
+      document.getElementById("clueBox").textContent = q.clue;
+      document.getElementById("progressBar").style.width = `${(currentQ / questions.length) * 100}%`;
+      document.getElementById("feedbackBox").style.display = "none";
+      document.getElementById("nextBtn").style.display = "none";
+
+      const optsDiv = document.getElementById("optionsContainer");
+      optsDiv.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.style.cssText = "text-align: left; padding: 13px 16px; border: 2px solid #D8C7B4; background-color: #FFFFFF; border-radius: 8px; font-size: 15px; cursor: pointer; color: #222222; transition: all 0.2s; font-weight: 500;";
+        btn.onmouseover = () => { if (!answered) btn.style.borderColor = "#5E1924"; };
+        btn.onmouseout = () => { if (!answered) btn.style.borderColor = "#D8C7B4"; };
+        btn.onclick = () => selectOption(idx, btn);
+        optsDiv.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIdx, btnElement) {
+      if (answered) return;
+      answered = true;
+      const q = questions[currentQ];
+      const allBtns = document.getElementById("optionsContainer").children;
+      const fb = document.getElementById("feedbackBox");
+
+      if (selectedIdx === q.answer) {
+        score++;
+        document.getElementById("scoreDisplay").textContent = score;
+        btnElement.style.backgroundColor = "#E6F4EA";
+        btnElement.style.borderColor = "#2E7D32";
+        btnElement.style.fontWeight = "bold";
+        fb.style.backgroundColor = "#E6F4EA";
+        fb.style.borderLeft = "5px solid #2E7D32";
+        fb.style.color = "#1B5E20";
+      } else {
+        btnElement.style.backgroundColor = "#FDECEA";
+        btnElement.style.borderColor = "#C62828";
+        allBtns[q.answer].style.backgroundColor = "#E6F4EA";
+        allBtns[q.answer].style.borderColor = "#2E7D32";
+        allBtns[q.answer].style.fontWeight = "bold";
+        fb.style.backgroundColor = "#FDECEA";
+        fb.style.borderLeft = "5px solid #C62828";
+        fb.style.color = "#8E0000";
+      }
+
+      fb.textContent = q.explanation;
+      fb.style.display = "block";
+      document.getElementById("nextBtn").style.display = "inline-block";
+      document.getElementById("nextBtn").textContent = currentQ === questions.length - 1 ? "See Final Score →" : "Next Case →";
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < questions.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("progressBar").style.width = "100%";
+        document.getElementById("gameContainer").style.display = "none";
+        document.getElementById("resultScreen").style.display = "block";
+        const pct = Math.round((score / questions.length) * 100);
+        document.getElementById("finalSummary").innerHTML = `You solved <strong>${score} out of ${questions.length}</strong> research cases (<strong>${pct}%</strong>)! You are ready to evaluate sources and gather evidence for your Unit 3 Argument Presentation.`;
+      }
+    }
+
+    function restartGame() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById("scoreDisplay").textContent = "0";
+      document.getElementById("resultScreen").style.display = "none";
+      document.getElementById("gameContainer").style.display = "block";
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
